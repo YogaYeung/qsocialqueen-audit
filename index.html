@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Queen 站点优化拆解报告 — 5 品牌对标分析</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #c9a84c;
+  --gold-light: #f5ecd7;
+  --gold-dark: #a07d2e;
+  --dark: #0a0a0a;
+  --dark-2: #141414;
+  --dark-3: #1a1a1a;
+  --dark-4: #222;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --red-light: #fee2e2;
+  --orange: #ea580c;
+  --orange-bg: #fff7ed;
+  --orange-border: #fed7aa;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --green-border: #bbf7d0;
+  --green-light: #dcfce7;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--gray-800);
+  background: var(--gray-50);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-brand {
+  font-size: 14px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero-subtitle-top {
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+  letter-spacing: 3px;
+  font-weight: 300;
+}
+.hero h1 {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 32px;
+  max-width: 800px;
+}
+.hero h1 span {
+  background: linear-gradient(135deg, var(--gold) 0%, #e8d48b 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-desc {
+  font-size: 16px;
+  color: rgba(255,255,255,0.6);
+  max-width: 680px;
+  line-height: 1.9;
+  margin-bottom: 48px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--gold) 0%, #d4af37 100%);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1.5px solid rgba(201,168,76,0.4);
+  cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+/* ==================== COMMON ==================== */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.section-label {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  background: var(--gold-light);
+  padding: 6px 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.section-title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.section-desc {
+  font-size: 16px;
+  color: var(--gray-500);
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+
+/* ==================== SECTION 2: BRAND CARDS ==================== */
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.brands-grid-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.brand-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: all 0.3s;
+  position: relative;
+}
+.brand-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+.brand-card.priority { border-color: var(--gold); border-width: 2px; }
+.brand-card.priority::before {
+  content: '第一优先';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, var(--gold), #d4af37);
+  color: var(--dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  z-index: 2;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.brand-card-header {
+  padding: 24px 24px 16px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 4px;
+}
+.brand-meta {
+  font-size: 13px;
+  color: var(--gray-500);
+  margin-bottom: 12px;
+}
+.brand-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+.tag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
+.tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #ddd6fe; }
+.tag-gold { background: var(--gold-light); color: var(--gold-dark); border: 1px solid #e8d48b; }
+
+.brand-card-body { padding: 20px 24px; }
+.brand-card-body ul {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.brand-card-body ul li {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  padding: 5px 0;
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.6;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.brand-card-body ul li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+.warn-section {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+.warn-section .warn-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 4px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.warn-section p {
+  font-size: 12.5px;
+  color: #78350f;
+  line-height: 1.6;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.brand-detail-toggle {
+  display: block;
+  padding: 12px 24px;
+  font-size: 13px;
+  color: var(--gold-dark);
+  text-decoration: none;
+  font-weight: 600;
+  border-top: 1px solid var(--gray-100);
+  transition: background 0.2s;
+  cursor: pointer;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.brand-detail-toggle:hover { background: var(--gray-50); }
+.brand-detail-content {
+  display: none;
+  padding: 0 24px 20px;
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.brand-detail-content.open { display: block; }
+
+/* ==================== SECTION 3: COMPARISON TABLE ==================== */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+.comp-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.comp-table thead th {
+  background: var(--gray-900);
+  color: var(--white);
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+}
+.comp-table thead th:first-child {
+  border-radius: 12px 0 0 0;
+  min-width: 160px;
+}
+.comp-table thead th:last-child { border-radius: 0 12px 0 0; }
+.comp-table thead th.sq-col {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+.comp-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  font-family: 'Noto Sans SC', sans-serif;
+  vertical-align: top;
+  line-height: 1.6;
+}
+.comp-table tbody tr:nth-child(even) td { background: var(--gray-50); }
+.comp-table tbody td:first-child {
+  font-weight: 600;
+  color: var(--gray-800);
+  white-space: nowrap;
+}
+.comp-table tbody td.sq-cell {
+  background: #fef2f2 !important;
+  color: #991b1b;
+  font-weight: 500;
+}
+.comp-table tbody td.sq-cell-ok {
+  background: var(--green-bg) !important;
+  color: var(--green);
+  font-weight: 500;
+}
+.cell-check { color: var(--green); font-weight: 700; }
+.cell-cross { color: var(--red); font-weight: 700; }
+.cell-partial { color: var(--orange); font-weight: 600; }
+
+/* ==================== SECTION 4: 8 ACTION ITEMS ==================== */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.action-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--gray-200);
+  padding: 28px;
+  position: relative;
+  transition: all 0.3s;
+  display: flex;
+  gap: 20px;
+}
+.action-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); transform: translateY(-2px); }
+.action-num {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold-light), #f5ecd7);
+  color: var(--gold-dark);
+  font-weight: 800;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-content { flex: 1; }
+.action-title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gray-900);
+  margin-bottom: 8px;
+}
+.action-desc {
+  font-size: 13.5px;
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin-bottom: 10px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.action-ref {
+  font-size: 12px;
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+/* ==================== SECTION 5: DEMO BEFORE/AFTER ==================== */
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.demo-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--gray-200);
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.demo-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); border-color: var(--gold); }
+.demo-card h4 {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--gray-900);
+}
+.demo-card p {
+  font-size: 13px;
+  color: var(--gray-500);
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.demo-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.demo-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 32px;
+}
+.demo-section-title {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gray-900);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gray-200);
+}
+.demo-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.demo-tab {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--gray-200);
+  background: var(--white);
+  color: var(--gray-600);
+  transition: all 0.2s;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.demo-tab.active { border-color: var(--gold); background: var(--gold-light); color: var(--gold-dark); }
+
+.demo-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.demo-before, .demo-after {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--gray-200);
+}
+.demo-before { border-color: var(--red); }
+.demo-after { border-color: var(--green); }
+.demo-label {
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1px;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.demo-before .demo-label { background: var(--red); color: var(--white); }
+.demo-after .demo-label { background: var(--green); color: var(--white); }
+.demo-img-wrap {
+  position: relative;
+  background: #f5f5f5;
+  min-height: 400px;
+}
+.demo-img-wrap img {
+  width: 100%;
+  display: block;
+  opacity: 0.85;
+}
+.demo-after .demo-img-wrap img { opacity: 0.5; }
+
+/* Annotation markers */
+.anno {
+  position: absolute;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.anno-num {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* After overlays */
+.overlay {
+  position: absolute;
+  left: 0; right: 0;
+  background: rgba(255,255,255,0.95);
+  border: 1.5px solid var(--green);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 11.5px;
+  color: var(--gray-800);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  z-index: 2;
+  margin: 0 8px;
+}
+.overlay-dark {
+  background: rgba(20,20,20,0.95);
+  color: var(--white);
+  border-color: rgba(201,168,76,0.5);
+}
+.overlay-title {
+  font-weight: 700;
+  font-size: 10px;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.overlay-content {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.overlay-gold {
+  background: rgba(201,168,76,0.12);
+  border-color: var(--gold);
+}
+
+/* Demo change table */
+.change-table-wrap {
+  margin-top: 32px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+.change-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.change-table thead th {
+  background: var(--gray-800);
+  color: var(--white);
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 12px;
+}
+.change-table tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.6;
+  vertical-align: top;
+}
+.change-table tbody tr:nth-child(even) td { background: var(--gray-50); }
+.change-table .loc { font-weight: 600; color: var(--gray-800); white-space: nowrap; }
+.change-table .before-issue { color: var(--red); }
+.change-table .after-fix { color: var(--green); }
+.change-table .ref-brand { color: var(--gold-dark); font-weight: 600; }
+.change-table .impact { color: var(--blue); font-weight: 500; }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  background: var(--gray-900);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 13px;
+  font-family: 'Noto Sans SC', sans-serif;
+  line-height: 1.8;
+}
+
+/* ==================== UTILITIES ==================== */
+.hidden { display: none !important; }
+.mt-4 { margin-top: 16px; }
+.mt-8 { margin-top: 32px; }
+.text-center { text-align: center; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .brands-grid { grid-template-columns: repeat(2, 1fr); }
+  .brands-grid-bottom { grid-template-columns: 1fr; max-width: 440px; }
+  .actions-grid { grid-template-columns: 1fr; }
+  .demo-cards { grid-template-columns: 1fr; }
+  .demo-comparison { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .brands-grid { grid-template-columns: 1fr; }
+  .section { padding: 48px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: HERO                                               -->
+<!-- ============================================================ -->
+<section class="hero" id="top">
+  <div class="hero-brand">Social Queen</div>
+  <div class="hero-subtitle-top">竞品对标 · 竞品调研</div>
+  <h1>5 个同价位品牌女装站点<br><span>完整拆解报告</span></h1>
+  <p class="hero-desc">
+    基于对 Self-Portrait、Retrofete、Needle &amp; Thread、Aje、Mac Duggal
+    五个中高端场合女装品牌站点的深度分析，提炼出 Social Queen 可直接借鉴的页面优化方向。
+  </p>
+  <div class="hero-buttons">
+    <a href="#brands" class="btn-gold">查看品牌分析 ↓</a>
+    <a href="#demos" class="btn-outline">查看改版 Demo ↓</a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: 参考品牌深度拆解                                      -->
+<!-- ============================================================ -->
+<section class="section" id="brands">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">品牌对标 · 5 品 5 维度</div>
+      <h2 class="section-title">参考品牌深度拆解</h2>
+      <p class="section-desc">每个品牌标注「最值得学」和「不宜模仿」，方便团队快速决策执行优先级</p>
+    </div>
+
+    <!-- Row 1: 3 cards -->
+    <div class="brands-grid">
+
+      <!-- Self-Portrait -->
+      <div class="brand-card priority">
+        <div class="brand-card-header">
+          <div class="brand-name">Self-Portrait</div>
+          <div class="brand-meta">$170–$600 · 伦敦中高端场合女装标杆</div>
+          <div class="brand-tags">
+            <span class="tag tag-green">品牌至上首页</span>
+            <span class="tag tag-green">婚礼专区导航</span>
+            <span class="tag tag-gold">EXCLUSIVE 标签</span>
+          </div>
+        </div>
+        <div class="brand-card-body">
+          <ul>
+            <li>公告栏用「Subscribe 10% off」做邮件捕获，而非纯折扣</li>
+            <li>导航设独立 Wedding 区（Bridal / Bridesmaid / Flower Girl）</li>
+            <li>首屏为大幅编辑式大片，文字极少，让产品自己说话</li>
+            <li>选品标注「EXCLUSIVE」标签，营造稀缺感</li>
+          </ul>
+          <div class="warn-section">
+            <div class="warn-title">⚠ 不宜模仿</div>
+            <p>首页几乎零文案，依赖强品牌认知支撑。Social Queen 尚在成长期，需要更多信任信号和导购引导</p>
+          </div>
+        </div>
+        <a class="brand-detail-toggle" onclick="toggleDetail(this)">详细案例 ⤵</a>
+        <div class="brand-detail-content">
+          Self-Portrait 采取「品牌先行」策略：首页以整季编辑大片为核心，无产品推荐区，无 Best Seller。导航中 Shop 按品类组织，但 Wedding 子菜单包含 Bridal、Bridesmaid、Flower Girl 三个精细分类。公告栏不做促销，而是通过「Subscribe and receive 10% off your first order」做邮件列表增长。Social Queen 最值得学的是 Wedding 专区和 EXCLUSIVE 标签策略——这与其场合女装定位高度契合。
+        </div>
+      </div>
+
+      <!-- Retrofete -->
+      <div class="brand-card">
+        <div class="brand-card-header">
+          <div class="brand-name">Retrofete</div>
+          <div class="brand-meta">$200–$600 · 纽约派对/场合女装</div>
+          <div class="brand-tags">
+            <span class="tag tag-green">场景式导航</span>
+            <span class="tag tag-green">Best Seller 标签</span>
+            <span class="tag tag-blue">Mega Menu 图片</span>
+          </div>
+        </div>
+        <div class="brand-card-body">
+          <ul>
+            <li>Mega Menu 内嵌编辑式图片，按场景分类：Black Tie、Cocktail、Vacation、Night Out</li>
+            <li>商品卡标注「BEST SELLER」「Back In Stock」状态标签</li>
+            <li>商品卡可见色板 swatches，减少点击成本</li>
+            <li>公告栏多消息轮播：季节活动 + 新品提示</li>
+          </ul>
+          <div class="warn-section">
+            <div class="warn-title">⚠ 不宜模仿</div>
+            <p>Mega Menu 过于复杂，SKU 不够多时反而显得空洞。Social Queen 暂可用简洁场景 Chips 替代</p>
+          </div>
+        </div>
+        <a class="brand-detail-toggle" onclick="toggleDetail(this)">详细案例 ⤵</a>
+        <div class="brand-detail-content">
+          Retrofete 的核心优势在于「场景 × 产品」双维度导航。导航 Mega Menu 中包含编辑式图片引导用户进入 Black Tie、Cocktail、Vacation 等场景专区。商品列表页使用「BEST SELLER」「Back In Stock」两种状态标签，帮助用户快速决策。筛选器将 Filter 和 Sort 合并在一起，减少操作步骤。PDP 提供「Show Fabric」面料放大功能和社交分享按钮。Social Queen 最值得参考的是商品卡状态标签和场景化分类。
+        </div>
+      </div>
+
+      <!-- Needle & Thread -->
+      <div class="brand-card">
+        <div class="brand-card-header">
+          <div class="brand-name">Needle &amp; Thread</div>
+          <div class="brand-meta">$200–$1,240 · 英国手工刺绣礼服</div>
+          <div class="brand-tags">
+            <span class="tag tag-green">包装即信任</span>
+            <span class="tag tag-green">面料详情</span>
+            <span class="tag tag-purple">场合标签</span>
+          </div>
+        </div>
+        <div class="brand-card-body">
+          <ul>
+            <li>免费标准包装 + 免费签名包装 → 将开箱体验转化为信任建设</li>
+            <li>公告栏仅一句「Free shipping on all orders」，简洁有力</li>
+            <li>PDP 标注场合标签（Womenswear / Wedding / Partywear）</li>
+            <li>产品页详列面料成分，强化工艺感知</li>
+          </ul>
+          <div class="warn-section">
+            <div class="warn-title">⚠ 不宜模仿</div>
+            <p>定价高出 Social Queen 一截（最高 $1,240），过度对标会导致定价认知偏移</p>
+          </div>
+        </div>
+        <a class="brand-detail-toggle" onclick="toggleDetail(this)">详细案例 ⤵</a>
+        <div class="brand-detail-content">
+          Needle &amp; Thread 与 Social Queen 最相似——同为手工刺绣、天然面料路线。其信任体系核心是「包装」：免费标准包装 + 升级签名包装，让用户在开箱时感受到品牌溢价。Free Shipping 作为永久政策而非促销展示，增强稳定感。PDP 以 Occasion Tags 标注适用场景（Womenswear / Wedding / Partywear / Bridesmaid），帮助场合购物者快速定位。Social Queen 可直接借鉴信任图标体系和场合标签。
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Row 2: 2 cards -->
+    <div class="brands-grid-bottom">
+
+      <!-- Aje -->
+      <div class="brand-card">
+        <div class="brand-card-header">
+          <div class="brand-name">Aje</div>
+          <div class="brand-meta">$150–$600 · 澳洲编辑式女装</div>
+          <div class="brand-tags">
+            <span class="tag tag-green">视频 Hero</span>
+            <span class="tag tag-green">模特试穿信息</span>
+            <span class="tag tag-blue">Complete the Look</span>
+          </div>
+        </div>
+        <div class="brand-card-body">
+          <ul>
+            <li>首屏嵌入 Vimeo 全屏视频，电影级品牌叙事</li>
+            <li>公告栏三条轮播：新品 + 免运费 + 关税全包</li>
+            <li>PDP 标注模特身高和穿着尺码，降低退换率</li>
+            <li>「Complete the Look」搭配推荐提高客单价</li>
+            <li>移动端 Sticky Add-to-Cart 底部固定栏</li>
+          </ul>
+          <div class="warn-section">
+            <div class="warn-title">⚠ 不宜模仿</div>
+            <p>视频制作成本高，Social Queen 现阶段可用高质量静态编辑大片替代</p>
+          </div>
+        </div>
+        <a class="brand-detail-toggle" onclick="toggleDetail(this)">详细案例 ⤵</a>
+        <div class="brand-detail-content">
+          Aje 以「视频 + 编辑式」体验见长。首屏嵌入 Vimeo 视频自动播放，配合「Discover Pre Fall 26」等季节主题。公告栏三条消息轮播覆盖新品、免运费、关税全包三大信息。PDP 亮点包括：模特身材数据（身高 + 穿着尺码）、「Complete the Look」搭配推荐、移动端 Sticky Add-to-Cart。Social Queen 最值得学的是模特试穿信息和 Sticky CTA——前者降低退换率，后者提升移动端转化。
+        </div>
+      </div>
+
+      <!-- Mac Duggal -->
+      <div class="brand-card">
+        <div class="brand-card-header">
+          <div class="brand-name">Mac Duggal</div>
+          <div class="brand-meta">$200–$800 · 美国场合/母亲/舞会女装</div>
+          <div class="brand-tags">
+            <span class="tag tag-green">免费退换</span>
+            <span class="tag tag-green">Best Sellers 首位</span>
+            <span class="tag tag-purple">场合细分极致</span>
+          </div>
+        </div>
+        <div class="brand-card-body">
+          <ul>
+            <li>导航第一项即「Best Sellers」，以销量引导新客</li>
+            <li>「FREE SHIPPING + FREE EXCHANGES」双重信任保障</li>
+            <li>场合分类极细：Mother of the Bride、Guest of Wedding、Prom 等</li>
+            <li>商品标注 Trending 和季节徽章，营造热度</li>
+          </ul>
+          <div class="warn-section">
+            <div class="warn-title">⚠ 不宜模仿</div>
+            <p>SKU 极多、定位偏大众化，Social Queen 应保持精品定位，不必追求 SKU 覆盖度</p>
+          </div>
+        </div>
+        <a class="brand-detail-toggle" onclick="toggleDetail(this)">详细案例 ⤵</a>
+        <div class="brand-detail-content">
+          Mac Duggal 定位更偏大众场合女装，但其转化策略值得参考。导航结构以 Best Sellers 开头（而非 New Arrivals），充分利用社会证明引导新客。公告栏同时强调 Free Express Shipping Over $300 和 FREE EXCHANGES 两个政策。场合分类非常精细，包括 Mother of the Bride、Guest of Wedding、Prom、Homecoming 等。Social Queen 最值得借鉴的是「免费退换」作为首要信任信号，以及 Best Sellers 导航策略。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: 对比维度表                                          -->
+<!-- ============================================================ -->
+<section class="section" style="background: var(--white);" id="comparison">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">横向对比 · 12 维度</div>
+      <h2 class="section-title">5 品牌 vs Social Queen 对比维度表</h2>
+      <p class="section-desc">红色底色为 Social Queen 当前缺失或不足的维度，优先级从上至下</p>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th class="sq-col">Social Queen</th>
+            <th>Self-Portrait</th>
+            <th>Retrofete</th>
+            <th>Needle &amp; Thread</th>
+            <th>Aje</th>
+            <th>Mac Duggal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>价格带 (Dresses)</td>
+            <td class="sq-cell-ok">$200–$500</td>
+            <td>$170–$600</td>
+            <td>$200–$600</td>
+            <td>$200–$1,240</td>
+            <td>$150–$600</td>
+            <td>$200–$800</td>
+          </tr>
+          <tr>
+            <td>商品品牌标签</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span> EXCLUSIVE</td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+          </tr>
+          <tr>
+            <td>商品卡状态标签</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span> Best Seller / Back In Stock</td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span> Trending / 季节徽章</td>
+          </tr>
+          <tr>
+            <td>场景导购 Chips</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无</span> 仅按品类</td>
+            <td><span class="cell-check">✅</span> Wedding 专区</td>
+            <td><span class="cell-check">✅</span> Occasion 导航</td>
+            <td><span class="cell-check">✅</span> 场合分类</td>
+            <td><span class="cell-partial">⚠</span> 较少</td>
+            <td><span class="cell-check">✅</span> 极细场合分类</td>
+          </tr>
+          <tr>
+            <td>属性筛选 (颜色/面料)</td>
+            <td class="sq-cell"><span class="cell-partial">⚠ 基础筛选</span></td>
+            <td><span class="cell-check">✅</span> 颜色/尺码</td>
+            <td><span class="cell-check">✅</span> Filter &amp; Sort 合并</td>
+            <td><span class="cell-check">✅</span> 颜色/尺码/面料</td>
+            <td><span class="cell-check">✅</span> 颜色/尺码</td>
+            <td><span class="cell-check">✅</span> 颜色/尺码/长度/风格</td>
+          </tr>
+          <tr>
+            <td>移动端 Sticky CTA</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span> Sticky Add-to-Cart</td>
+            <td><span class="cell-check">✅</span></td>
+          </tr>
+          <tr>
+            <td>首屏公告栏</td>
+            <td class="sq-cell"><span class="cell-partial">⚠</span> 仅促销信息</td>
+            <td><span class="cell-check">✅</span> 邮件订阅引导</td>
+            <td><span class="cell-check">✅</span> 多消息轮播</td>
+            <td><span class="cell-check">✅</span> 简洁免运费</td>
+            <td><span class="cell-check">✅</span> 三条轮播</td>
+            <td><span class="cell-check">✅</span> 双重政策</td>
+          </tr>
+          <tr>
+            <td>PDP 评价/UGC</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无评价</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-partial">⚠</span> 较少</td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-check">✅</span> 有评价</td>
+          </tr>
+          <tr>
+            <td>模特身高/试穿信息</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-partial">⚠</span> 部分有</td>
+            <td><span class="cell-check">✅</span> 完整信息</td>
+            <td><span class="cell-partial">⚠</span> 部分有</td>
+          </tr>
+          <tr>
+            <td>工艺/面料特殊介绍</td>
+            <td class="sq-cell"><span class="cell-partial">⚠</span> 有但不突出</td>
+            <td><span class="cell-cross">❌ 无</span></td>
+            <td><span class="cell-partial">⚠</span> Show Fabric</td>
+            <td><span class="cell-check">✅</span> 详细面料成分</td>
+            <td><span class="cell-partial">⚠</span> 基础</td>
+            <td><span class="cell-cross">❌ 无</span></td>
+          </tr>
+          <tr>
+            <td>购物政策显著度</td>
+            <td class="sq-cell"><span class="cell-partial">⚠</span> 仅免运费</td>
+            <td><span class="cell-partial">⚠</span> 较弱</td>
+            <td><span class="cell-partial">⚠</span> 中等</td>
+            <td><span class="cell-check">✅</span> 突出免运+包装</td>
+            <td><span class="cell-check">✅</span> 免运+关税</td>
+            <td><span class="cell-check">✅</span> 免运+免退换</td>
+          </tr>
+          <tr>
+            <td>退换处理便利度</td>
+            <td class="sq-cell"><span class="cell-cross">❌ 不明确</span></td>
+            <td><span class="cell-partial">⚠</span> 常规</td>
+            <td><span class="cell-partial">⚠</span> 常规</td>
+            <td><span class="cell-check">✅</span> 免费退换</td>
+            <td><span class="cell-check">✅</span> 明确政策</td>
+            <td><span class="cell-check">✅</span> FREE EXCHANGES</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: 8 个可直接执行的设计点                                 -->
+<!-- ============================================================ -->
+<section class="section" id="actions">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">执行清单 · 可直接落地</div>
+      <h2 class="section-title">你可以直接"抄"的 8 个设计点</h2>
+      <p class="section-desc">不是让甲方照搬别家风格，而是找到对标品牌共通的最佳实践，快速应用到 Social Queen</p>
+    </div>
+
+    <div class="actions-grid">
+
+      <div class="action-card">
+        <div class="action-num">1</div>
+        <div class="action-content">
+          <div class="action-title">商品卡状态标签系统</div>
+          <div class="action-desc">在商品卡左上角加入 Best Seller / Artisan Made / Limited / Pre-Order 等标签。用户扫视即可获取关键信息，减少决策负担，提高点击率。</div>
+          <div class="action-ref">参考品牌：Retrofete + Mac Duggal</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">2</div>
+        <div class="action-content">
+          <div class="action-title">场景 x 属性双路导购</div>
+          <div class="action-desc">在类目列表页顶部加入 Occasion Chips：Wedding Guest / Evening Gala / Resort / Bridal，让场合购物者一键定位。同时保留颜色、尺码、面料等属性筛选。</div>
+          <div class="action-ref">参考品牌：Needle &amp; Thread + Retrofete</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">3</div>
+        <div class="action-content">
+          <div class="action-title">PDP 置顶 4 个信任图标</div>
+          <div class="action-desc">产品标题下方添加一排信任图标：Free Shipping / 35-Day Returns / Artisan Craftsmanship / Installment Payments，一目了然打消下单顾虑。</div>
+          <div class="action-ref">参考品牌：Needle &amp; Thread</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">4</div>
+        <div class="action-content">
+          <div class="action-title">移动端 Sticky Add to Cart</div>
+          <div class="action-desc">用户滚动时底部固定显示：价格 + 已选尺码 + Add to Bag 按钮。避免用户需要回滚顶部才能加购，显著提升移动端转化率。</div>
+          <div class="action-ref">参考品牌：Aje + Retrofete</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">5</div>
+        <div class="action-content">
+          <div class="action-title">模特试穿信息</div>
+          <div class="action-desc">每个 PDP 标注「Model is 5'9" / 175cm, wearing Size S」，帮助不同身高用户判断尺码，有效降低因尺码不合导致的退换率。</div>
+          <div class="action-ref">参考品牌：Aje + Needle &amp; Thread</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">6</div>
+        <div class="action-content">
+          <div class="action-title">面板页首段品牌定位</div>
+          <div class="action-desc">类目列表页顶部加入 2 句品牌定位文案：「Hand-embroidered occasionwear — crafted in natural fabrics for the woman who celebrates life.」强化品牌调性。</div>
+          <div class="action-ref">参考品牌：Aje 类目页</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">7</div>
+        <div class="action-content">
+          <div class="action-title">退换政策可视化提升</div>
+          <div class="action-desc">将当前「Free Shipping 3-7 days」升级为同时展示「Free Exchanges · 35-Day Returns」，与 Mac Duggal 一样将退换政策作为首要信任信号。</div>
+          <div class="action-ref">参考品牌：Mac Duggal</div>
+        </div>
+      </div>
+
+      <div class="action-card">
+        <div class="action-num">8</div>
+        <div class="action-content">
+          <div class="action-title">首屏公告栏品牌故事</div>
+          <div class="action-desc">将纯促销公告栏改为品牌 + 政策轮播：「New York Designed · Artisan Detail · Timeless Elegance | Free Shipping $299+」，传递品牌价值而非仅折扣。</div>
+          <div class="action-ref">参考品牌：Self-Portrait 编辑式路线</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: 3 个核心页面改版 Demo                                -->
+<!-- ============================================================ -->
+<section class="section" style="background: var(--white);" id="demos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">改版预览 · 可直接参考</div>
+      <h2 class="section-title">3 个核心页面改版 Demo</h2>
+      <p class="section-desc">基于竞品分析，为 Social Queen 制作的 Before / After 对比示范页</p>
+    </div>
+
+    <div class="demo-cards">
+      <div class="demo-card" onclick="scrollToDemo('demo-pdp')">
+        <div class="demo-icon">🛍️</div>
+        <h4>商品详情页 PDP</h4>
+        <p>Sequin Velvet Skirt · $239</p>
+      </div>
+      <div class="demo-card" onclick="scrollToDemo('demo-plp')">
+        <div class="demo-icon">📋</div>
+        <h4>类目列表页 PLP</h4>
+        <p>Collection Page 优化</p>
+      </div>
+      <div class="demo-card" onclick="scrollToDemo('demo-home')">
+        <div class="demo-icon">🏠</div>
+        <h4>首页 Homepage</h4>
+        <p>Above-the-fold 优化</p>
+      </div>
+    </div>
+
+    <!-- ======== DEMO 1: PDP ======== -->
+    <div class="demo-section" id="demo-pdp">
+      <h3 class="demo-section-title">商品详情页 PDP — Sequin Velvet Skirt · $239</h3>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="switchDemoTab(this, 'pdp', 'both')">并排对比</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'pdp', 'before')">仅 Before</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'pdp', 'after')">仅 After</button>
+      </div>
+
+      <div class="demo-comparison" id="pdp-comparison">
+        <!-- Before -->
+        <div class="demo-before" id="pdp-before">
+          <div class="demo-label">当前版本 — Before</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/product_desktop.png" alt="Product page current">
+            <!-- Annotation: No trust badges -->
+            <div class="anno" style="top:28%; left:52%; width:44%; height:8%;">
+              <div class="anno-num">1</div>
+            </div>
+            <!-- Annotation: No model info -->
+            <div class="anno" style="top:62%; left:52%; width:44%; height:6%;">
+              <div class="anno-num">2</div>
+            </div>
+            <!-- Annotation: No reviews -->
+            <div class="anno" style="top:20%; left:52%; width:30%; height:5%;">
+              <div class="anno-num">3</div>
+            </div>
+            <!-- Annotation: No craft badges -->
+            <div class="anno" style="top:14%; left:52%; width:44%; height:5%;">
+              <div class="anno-num">4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="demo-after" id="pdp-after">
+          <div class="demo-label">改版方案 — After</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/product_desktop.png" alt="Product page improved">
+
+            <!-- Overlay: Craft badges below breadcrumb -->
+            <div class="overlay" style="top: 11%; left: 52%; right: 4%; margin:0;">
+              <div class="overlay-title">NEW: Craft Badges</div>
+              <div class="overlay-content">
+                <span style="display:inline-block;background:#f5ecd7;border:1px solid #d4af37;padding:2px 8px;border-radius:12px;font-size:10px;margin-right:4px;">🪡 Hand-Embroidered</span>
+                <span style="display:inline-block;background:#f0fdf4;border:1px solid #86efac;padding:2px 8px;border-radius:12px;font-size:10px;">🌿 100% Cotton</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Star rating -->
+            <div class="overlay" style="top: 19%; left: 52%; right: 4%; margin:0;">
+              <div class="overlay-title">NEW: Reviews</div>
+              <div class="overlay-content" style="color:#f59e0b;">★★★★★ <span style="color:var(--gray-600);">4.8 · 128 reviews</span></div>
+            </div>
+
+            <!-- Overlay: Trust icons -->
+            <div class="overlay" style="top: 38%; left: 52%; right: 4%; margin:0;">
+              <div class="overlay-title">NEW: Trust Icons</div>
+              <div class="overlay-content" style="display:flex;gap:10px;flex-wrap:wrap;font-size:10px;">
+                <span>🚚 Free Shipping 3-7 Days</span>
+                <span>↩ 35-Day Returns</span>
+                <span>🔒 Secure Payment</span>
+                <span>💳 4x Installments</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Model info -->
+            <div class="overlay" style="top: 58%; left: 52%; right: 4%; margin:0;">
+              <div class="overlay-title">NEW: Model Info</div>
+              <div class="overlay-content">Model wears Size S · Height 175cm / 5'9" · Suggested: 160-170cm choose S</div>
+            </div>
+
+            <!-- Overlay: Image labels -->
+            <div class="overlay" style="top: 75%; left: 4%; right: 60%; margin:0;">
+              <div class="overlay-title">NEW: Image Labels</div>
+              <div class="overlay-content" style="display:flex;gap:4px;flex-wrap:wrap;font-size:9px;">
+                <span style="background:#eee;padding:1px 6px;border-radius:3px;">Front</span>
+                <span style="background:#eee;padding:1px 6px;border-radius:3px;">Back</span>
+                <span style="background:#eee;padding:1px 6px;border-radius:3px;">Embroidery</span>
+                <span style="background:#eee;padding:1px 6px;border-radius:3px;">Fabric</span>
+                <span style="background:#eee;padding:1px 6px;border-radius:3px;">▶ Video</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Why this price -->
+            <div class="overlay overlay-gold" style="top: 85%; left: 52%; right: 4%; margin:0;">
+              <div class="overlay-title" style="color:var(--gold-dark);">NEW: Why This Price</div>
+              <div class="overlay-content" style="font-size:10px;">
+                🪡 12+ hours hand-embroidery · 🌿 100% natural fabric · ✂ NYC designed · 🎁 Premium packaging
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile PDP -->
+      <h4 style="margin-top:32px;font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:var(--gray-700);margin-bottom:16px;">📱 移动端 PDP 对比</h4>
+      <div class="demo-comparison">
+        <div class="demo-before">
+          <div class="demo-label">当前版本 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/product_mobile.png" alt="Product page mobile current">
+            <div class="anno" style="bottom:2%; left:5%; width:90%; height:8%;">
+              <div class="anno-num">1</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-after">
+          <div class="demo-label">改版方案 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/product_mobile.png" alt="Product page mobile improved">
+            <!-- Sticky CTA overlay -->
+            <div class="overlay-dark overlay" style="bottom:2%; left:0; right:0; margin:0; border-radius:0; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:16px;font-weight:700;">$239</div>
+                <div style="font-size:10px;opacity:0.7;">Size: S selected</div>
+              </div>
+              <div style="background:var(--gold);color:var(--dark);padding:10px 24px;border-radius:8px;font-weight:700;font-size:13px;">Add to Bag</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDP Change Table -->
+      <div class="change-table-wrap">
+        <table class="change-table">
+          <thead>
+            <tr>
+              <th>改动位置</th>
+              <th>改前问题</th>
+              <th>改后方案</th>
+              <th>参考品牌</th>
+              <th>预期影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="loc">面包屑下方</td>
+              <td class="before-issue">无工艺/面料标签</td>
+              <td class="after-fix">加入 Hand-Embroidered + 100% Cotton craft badges</td>
+              <td class="ref-brand">Needle &amp; Thread</td>
+              <td class="impact">强化手工溢价感知</td>
+            </tr>
+            <tr>
+              <td class="loc">商品标题下</td>
+              <td class="before-issue">无评价显示</td>
+              <td class="after-fix">★★★★★ 4.8 · 128 reviews 评分显示</td>
+              <td class="ref-brand">Mac Duggal</td>
+              <td class="impact">社会证明提升转化 +15~25%</td>
+            </tr>
+            <tr>
+              <td class="loc">Add to Cart 上方</td>
+              <td class="before-issue">无信任图标</td>
+              <td class="after-fix">Free Shipping / 35-Day Returns / Secure / Installments 四图标</td>
+              <td class="ref-brand">Needle &amp; Thread</td>
+              <td class="impact">降低购物车放弃率</td>
+            </tr>
+            <tr>
+              <td class="loc">尺码选择下</td>
+              <td class="before-issue">无模特信息</td>
+              <td class="after-fix">Model wears S · 175cm / 5'9" · Suggested height for S</td>
+              <td class="ref-brand">Aje</td>
+              <td class="impact">降低退换率 -20~30%</td>
+            </tr>
+            <tr>
+              <td class="loc">左侧缩略图</td>
+              <td class="before-issue">纯图片无标签</td>
+              <td class="after-fix">Front / Back / Embroidery / Fabric / Video 缩略图标签</td>
+              <td class="ref-brand">Retrofete</td>
+              <td class="impact">提升用户浏览深度</td>
+            </tr>
+            <tr>
+              <td class="loc">详情区底部</td>
+              <td class="before-issue">无价值说明</td>
+              <td class="after-fix">「Why This Price」工艺价值卡</td>
+              <td class="ref-brand">—（创新点）</td>
+              <td class="impact">提升价格合理性认知</td>
+            </tr>
+            <tr>
+              <td class="loc">移动端底部</td>
+              <td class="before-issue">无 Sticky CTA</td>
+              <td class="after-fix">$239 · Add to Bag 固定底栏</td>
+              <td class="ref-brand">Aje + Retrofete</td>
+              <td class="impact">移动端转化 +10~20%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ======== DEMO 2: PLP ======== -->
+    <div class="demo-section" id="demo-plp">
+      <h3 class="demo-section-title">类目列表页 PLP — Collection Page</h3>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="switchDemoTab(this, 'plp', 'both')">并排对比</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'plp', 'before')">仅 Before</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'plp', 'after')">仅 After</button>
+      </div>
+
+      <div class="demo-comparison" id="plp-comparison">
+        <!-- Before -->
+        <div class="demo-before" id="plp-before">
+          <div class="demo-label">当前版本 — Before</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/collection_desktop.png" alt="Collection page current">
+            <div class="anno" style="top:2%; left:5%; width:90%; height:6%;">
+              <div class="anno-num">1</div>
+            </div>
+            <div class="anno" style="top:10%; left:5%; width:40%; height:5%;">
+              <div class="anno-num">2</div>
+            </div>
+            <div class="anno" style="top:18%; left:5%; width:22%; height:35%;">
+              <div class="anno-num">3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="demo-after" id="plp-after">
+          <div class="demo-label">改版方案 — After</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/collection_desktop.png" alt="Collection page improved">
+
+            <!-- Overlay: Brand intro -->
+            <div class="overlay" style="top:2%; left:3%; right:3%; margin:0;">
+              <div class="overlay-title">NEW: Brand Positioning</div>
+              <div class="overlay-content" style="font-style:italic;">Hand-embroidered occasionwear — crafted in natural fabrics for the woman who celebrates life.</div>
+            </div>
+
+            <!-- Overlay: Occasion chips -->
+            <div class="overlay" style="top:9%; left:3%; right:3%; margin:0;">
+              <div class="overlay-title">NEW: Occasion Chips</div>
+              <div class="overlay-content" style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="background:var(--gray-900);color:#fff;padding:3px 12px;border-radius:20px;font-size:10px;font-weight:600;">All</span>
+                <span style="background:#f3f4f6;padding:3px 12px;border-radius:20px;font-size:10px;">Spring/Resort</span>
+                <span style="background:#f3f4f6;padding:3px 12px;border-radius:20px;font-size:10px;">Wedding Guest</span>
+                <span style="background:#f3f4f6;padding:3px 12px;border-radius:20px;font-size:10px;">Evening Gala</span>
+                <span style="background:#f3f4f6;padding:3px 12px;border-radius:20px;font-size:10px;">Resort</span>
+                <span style="background:#f3f4f6;padding:3px 12px;border-radius:20px;font-size:10px;">Bridal</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Attribute filters -->
+            <div class="overlay" style="top:16%; left:3%; right:3%; margin:0;">
+              <div class="overlay-title">NEW: Enhanced Filters</div>
+              <div class="overlay-content" style="display:flex;gap:8px;flex-wrap:wrap;font-size:10px;">
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Color ▾</span>
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Length ▾</span>
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Fabric ▾</span>
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Size ▾</span>
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Craft ▾</span>
+                <span style="border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Price ▾</span>
+                <span style="margin-left:auto;border:1px solid #d1d5db;padding:2px 10px;border-radius:4px;">Sort: Best Sellers ▾</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Product card badges -->
+            <div class="overlay" style="top:24%; left:3%; right:60%; margin:0;">
+              <div class="overlay-title">NEW: Product Badges</div>
+              <div class="overlay-content" style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span style="background:#dc2626;color:#fff;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;">BEST SELLER</span>
+                <span style="background:var(--gold);color:var(--dark);padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;">ARTISANAL</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Craft tag on card -->
+            <div class="overlay" style="top:50%; left:3%; right:60%; margin:0;">
+              <div class="overlay-title">NEW: Craft Tags</div>
+              <div class="overlay-content" style="font-size:10px;">
+                <span style="color:var(--gold-dark);">🪡 Hand Beaded</span> · <span style="color:var(--green);">Wedding Guest</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile PLP -->
+      <h4 style="margin-top:32px;font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:var(--gray-700);margin-bottom:16px;">📱 移动端 PLP 对比</h4>
+      <div class="demo-comparison">
+        <div class="demo-before">
+          <div class="demo-label">当前版本 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/collection_mobile.png" alt="Collection page mobile current">
+          </div>
+        </div>
+        <div class="demo-after">
+          <div class="demo-label">改版方案 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/collection_mobile.png" alt="Collection page mobile improved">
+            <!-- Overlay: Horizontal scroll chips -->
+            <div class="overlay" style="top:14%; left:2%; right:2%; margin:0;">
+              <div class="overlay-title">NEW: Swipeable Occasion Chips</div>
+              <div class="overlay-content" style="display:flex;gap:5px;overflow:hidden;font-size:10px;">
+                <span style="background:var(--gray-900);color:#fff;padding:2px 10px;border-radius:16px;white-space:nowrap;">All</span>
+                <span style="background:#f3f4f6;padding:2px 10px;border-radius:16px;white-space:nowrap;">Wedding</span>
+                <span style="background:#f3f4f6;padding:2px 10px;border-radius:16px;white-space:nowrap;">Evening</span>
+                <span style="background:#f3f4f6;padding:2px 10px;border-radius:16px;white-space:nowrap;">Resort</span>
+                <span style="background:#f3f4f6;padding:2px 10px;border-radius:16px;white-space:nowrap;">Bridal →</span>
+              </div>
+            </div>
+            <div class="overlay" style="top:32%; left:2%; width:46%; margin:0;">
+              <div class="overlay-title" style="font-size:8px;">BADGE</div>
+              <div style="font-size:9px;">
+                <span style="background:#dc2626;color:#fff;padding:1px 6px;border-radius:2px;font-weight:700;">BEST SELLER</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLP Change Table -->
+      <div class="change-table-wrap">
+        <table class="change-table">
+          <thead>
+            <tr>
+              <th>改动位置</th>
+              <th>改前问题</th>
+              <th>改后方案</th>
+              <th>参考品牌</th>
+              <th>预期影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="loc">列表页顶部</td>
+              <td class="before-issue">无品牌定位文案</td>
+              <td class="after-fix">2 句品牌定位 intro：Hand-embroidered occasionwear...</td>
+              <td class="ref-brand">Aje</td>
+              <td class="impact">传递品牌价值，降低跳出率</td>
+            </tr>
+            <tr>
+              <td class="loc">筛选区上方</td>
+              <td class="before-issue">无场景导购入口</td>
+              <td class="after-fix">Occasion Chips：All / Wedding Guest / Evening / Resort / Bridal</td>
+              <td class="ref-brand">Needle &amp; Thread + Retrofete</td>
+              <td class="impact">场合购物者快速定位</td>
+            </tr>
+            <tr>
+              <td class="loc">筛选器</td>
+              <td class="before-issue">仅基础筛选</td>
+              <td class="after-fix">Color / Length / Fabric / Size / Craft / Price + Sort: Best Sellers</td>
+              <td class="ref-brand">Retrofete + Mac Duggal</td>
+              <td class="impact">筛选效率提升，减少无效浏览</td>
+            </tr>
+            <tr>
+              <td class="loc">商品卡</td>
+              <td class="before-issue">无状态标签</td>
+              <td class="after-fix">BEST SELLER / NEW / LIMITED / ARTISANAL 标签</td>
+              <td class="ref-brand">Retrofete + Mac Duggal</td>
+              <td class="impact">CTR 提升 +15~20%</td>
+            </tr>
+            <tr>
+              <td class="loc">商品卡底部</td>
+              <td class="before-issue">无工艺/场景标签</td>
+              <td class="after-fix">Hand Beaded / Natural Lace / Wedding Guest 等标签</td>
+              <td class="ref-brand">Needle &amp; Thread</td>
+              <td class="impact">差异化展示工艺价值</td>
+            </tr>
+            <tr>
+              <td class="loc">默认排序</td>
+              <td class="before-issue">默认按上新排序</td>
+              <td class="after-fix">默认 Sort: Best Sellers</td>
+              <td class="ref-brand">Mac Duggal</td>
+              <td class="impact">新客优先看到畅销款</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ======== DEMO 3: HOMEPAGE ======== -->
+    <div class="demo-section" id="demo-home">
+      <h3 class="demo-section-title">首页 Homepage — Above the Fold</h3>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active" onclick="switchDemoTab(this, 'home', 'both')">并排对比</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'home', 'before')">仅 Before</button>
+        <button class="demo-tab" onclick="switchDemoTab(this, 'home', 'after')">仅 After</button>
+      </div>
+
+      <div class="demo-comparison" id="home-comparison">
+        <!-- Before -->
+        <div class="demo-before" id="home-before">
+          <div class="demo-label">当前版本 — Before</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/homepage_desktop_above_fold.png" alt="Homepage current">
+            <div class="anno" style="top:0%; left:5%; width:90%; height:4%;">
+              <div class="anno-num">1</div>
+            </div>
+            <div class="anno" style="top:5%; left:5%; width:90%; height:5%;">
+              <div class="anno-num">2</div>
+            </div>
+            <div class="anno" style="top:40%; left:30%; width:40%; height:10%;">
+              <div class="anno-num">3</div>
+            </div>
+            <div class="anno" style="bottom:5%; left:5%; width:90%; height:8%;">
+              <div class="anno-num">4</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="demo-after" id="home-after">
+          <div class="demo-label">改版方案 — After</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/homepage_desktop_above_fold.png" alt="Homepage improved">
+
+            <!-- Overlay: Announcement bar -->
+            <div class="overlay overlay-dark" style="top:0%; left:0; right:0; margin:0; border-radius:0; text-align:center;">
+              <div class="overlay-content" style="font-size:11px; letter-spacing:0.5px;">
+                ✦ New York Designed · Artisan Detail · Timeless Elegance &nbsp;|&nbsp; Free Shipping $299+ &nbsp;|&nbsp; 12% OFF 2PCS+
+              </div>
+            </div>
+
+            <!-- Overlay: USP bar below nav -->
+            <div class="overlay" style="top:7%; left:0; right:0; margin:0; border-radius:0; text-align:center; background:rgba(249,250,251,0.95); border-color:#e5e7eb;">
+              <div class="overlay-content" style="font-size:10px; display:flex; justify-content:center; gap:20px; color:var(--gray-600);">
+                <span>🪡 Hand-Embroidered Craftsmanship</span>
+                <span>🌿 Natural Fabrics Only</span>
+                <span>🌍 Ships to 30+ Countries</span>
+                <span>↩ Hassle-Free Returns</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Dual CTA -->
+            <div class="overlay" style="top:45%; left:25%; right:25%; margin:0; text-align:center; background:rgba(0,0,0,0.7); border-color:rgba(201,168,76,0.5);">
+              <div class="overlay-title" style="color:var(--gold);">NEW: Dual CTA Buttons</div>
+              <div class="overlay-content" style="display:flex;gap:12px;justify-content:center;margin-top:6px;">
+                <span style="background:var(--gold);color:var(--dark);padding:6px 18px;border-radius:6px;font-weight:700;font-size:11px;">Shop New Arrivals →</span>
+                <span style="border:1px solid rgba(255,255,255,0.5);color:#fff;padding:6px 18px;border-radius:6px;font-weight:600;font-size:11px;">Best Sellers →</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Occasion chips -->
+            <div class="overlay" style="top:62%; left:3%; right:3%; margin:0;">
+              <div class="overlay-title">NEW: Occasion Navigation</div>
+              <div class="overlay-content" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <span style="background:var(--gray-900);color:#fff;padding:4px 14px;border-radius:20px;font-size:10px;font-weight:600;">💍 Wedding Guest</span>
+                <span style="background:#f3f4f6;padding:4px 14px;border-radius:20px;font-size:10px;">✨ Evening Gala</span>
+                <span style="background:#f3f4f6;padding:4px 14px;border-radius:20px;font-size:10px;">🌴 Resort</span>
+                <span style="background:#f3f4f6;padding:4px 14px;border-radius:20px;font-size:10px;">👰 Bridal</span>
+                <span style="background:#f3f4f6;padding:4px 14px;border-radius:20px;font-size:10px;">🔥 Best Sellers</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Product badges -->
+            <div class="overlay" style="top:74%; left:3%; right:50%; margin:0;">
+              <div class="overlay-title">NEW: Product Card Badges</div>
+              <div class="overlay-content" style="display:flex;gap:4px;flex-wrap:wrap;">
+                <span style="background:#dc2626;color:#fff;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;">BEST SELLER</span>
+                <span style="background:var(--gold);color:var(--dark);padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;">ARTISANAL</span>
+                <span style="background:#7c3aed;color:#fff;padding:2px 7px;border-radius:3px;font-size:9px;font-weight:700;">LIMITED</span>
+              </div>
+            </div>
+
+            <!-- Overlay: Trust bar -->
+            <div class="overlay" style="bottom:1%; left:0; right:0; margin:0; border-radius:0; text-align:center; background:rgba(17,24,39,0.95); border-color:#374151;">
+              <div class="overlay-content" style="color:rgba(255,255,255,0.9);font-size:10px;display:flex;justify-content:center;gap:24px;">
+                <span>🚚 Free Shipping 3-7 Days</span>
+                <span>↩ 35-Day Easy Returns</span>
+                <span>🪡 Artisan Craftsmanship</span>
+                <span>💳 Interest-Free Payments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Homepage -->
+      <h4 style="margin-top:32px;font-family:'Noto Sans SC',sans-serif;font-size:16px;font-weight:700;color:var(--gray-700);margin-bottom:16px;">📱 移动端首页对比</h4>
+      <div class="demo-comparison">
+        <div class="demo-before">
+          <div class="demo-label">当前版本 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/homepage_mobile_above_fold.png" alt="Homepage mobile current">
+          </div>
+        </div>
+        <div class="demo-after">
+          <div class="demo-label">改版方案 — Mobile</div>
+          <div class="demo-img-wrap">
+            <img src="screenshots/homepage_mobile_above_fold.png" alt="Homepage mobile improved">
+            <div class="overlay overlay-dark" style="top:0%; left:0; right:0; margin:0; border-radius:0; text-align:center; font-size:9px;">
+              <div class="overlay-content" style="font-size:9px;">✦ NY Designed · Artisan Detail | Free Ship $299+ | 12% OFF 2PCS+</div>
+            </div>
+            <div class="overlay" style="top:10%; left:0; right:0; margin:0; border-radius:0; text-align:center; font-size:8px; padding:4px 8px;">
+              <div class="overlay-content" style="font-size:8px;display:flex;justify-content:center;gap:8px;color:var(--gray-500);">
+                <span>🪡 Hand-Embroidered</span>
+                <span>🌿 Natural Fabrics</span>
+                <span>↩ Easy Returns</span>
+              </div>
+            </div>
+            <div class="overlay" style="top:55%; left:10%; right:10%; margin:0; text-align:center; background:rgba(0,0,0,0.75); border-color:rgba(201,168,76,0.4);">
+              <div class="overlay-content" style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+                <span style="background:var(--gold);color:var(--dark);padding:5px 16px;border-radius:6px;font-weight:700;font-size:11px;width:100%;text-align:center;">Shop New Arrivals →</span>
+                <span style="border:1px solid rgba(255,255,255,0.4);color:#fff;padding:5px 16px;border-radius:6px;font-size:11px;width:100%;text-align:center;">Best Sellers →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Homepage Change Table -->
+      <div class="change-table-wrap">
+        <table class="change-table">
+          <thead>
+            <tr>
+              <th>改动位置</th>
+              <th>改前问题</th>
+              <th>改后方案</th>
+              <th>参考品牌</th>
+              <th>预期影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="loc">公告栏</td>
+              <td class="before-issue">仅显示促销折扣信息</td>
+              <td class="after-fix">品牌故事 + 政策轮播：NY Designed · Artisan Detail · Free Ship</td>
+              <td class="ref-brand">Self-Portrait + Aje</td>
+              <td class="impact">首屏传递品牌价值，非纯促销</td>
+            </tr>
+            <tr>
+              <td class="loc">导航下方</td>
+              <td class="before-issue">无 USP 信息栏</td>
+              <td class="after-fix">4 个 USP 图标：Hand-Embroidered / Natural Fabrics / 30+ Countries / Returns</td>
+              <td class="ref-brand">Needle &amp; Thread</td>
+              <td class="impact">首屏即建立信任</td>
+            </tr>
+            <tr>
+              <td class="loc">Hero 区域</td>
+              <td class="before-issue">无明确 CTA 按钮</td>
+              <td class="after-fix">双 CTA：Shop New Arrivals + Best Sellers</td>
+              <td class="ref-brand">Retrofete</td>
+              <td class="impact">引导用户进入转化路径</td>
+            </tr>
+            <tr>
+              <td class="loc">Hero 下方</td>
+              <td class="before-issue">无场景导航入口</td>
+              <td class="after-fix">Occasion Chips：Wedding / Evening / Resort / Bridal / Best Sellers</td>
+              <td class="ref-brand">全部 5 个品牌</td>
+              <td class="impact">场合购物者快速进入品类</td>
+            </tr>
+            <tr>
+              <td class="loc">商品推荐区</td>
+              <td class="before-issue">商品卡无标签无工艺标识</td>
+              <td class="after-fix">BEST SELLER / ARTISANAL / LIMITED 标签 + 工艺标签</td>
+              <td class="ref-brand">Retrofete + Mac Duggal</td>
+              <td class="impact">浏览转化率提升</td>
+            </tr>
+            <tr>
+              <td class="loc">页面底部</td>
+              <td class="before-issue">无统一信任栏</td>
+              <td class="after-fix">Trust Bar：Free Shipping / 35-Day Returns / Craftsmanship / Installments</td>
+              <td class="ref-brand">Mac Duggal + Aje</td>
+              <td class="impact">全页信任闭环</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: FOOTER                                             -->
+<!-- ============================================================ -->
+<footer class="footer">
+  <div class="container">
+    <p>本报告基于 Social Queen 与 5 大标品牌站点（Self-Portrait、Retrofete、Needle &amp; Thread、Aje、Mac Duggal）的对比分析</p>
+    <p>仅供内部设计参考使用 · 2026 年 4 月</p>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT                                                     -->
+<!-- ============================================================ -->
+<script>
+// Toggle brand detail
+function toggleDetail(el) {
+  const content = el.nextElementSibling;
+  content.classList.toggle('open');
+  el.textContent = content.classList.contains('open') ? '收起详情 ⤴' : '详细案例 ⤵';
+}
+
+// Scroll to demo section
+function scrollToDemo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// Demo tab switching
+function switchDemoTab(btn, section, mode) {
+  // Update active tab
+  const tabs = btn.parentElement.querySelectorAll('.demo-tab');
+  tabs.forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Get elements
+  const comparison = document.getElementById(section + '-comparison');
+  if (!comparison) return;
+  const beforeEl = document.getElementById(section + '-before');
+  const afterEl = document.getElementById(section + '-after');
+  if (!beforeEl || !afterEl) return;
+
+  if (mode === 'both') {
+    comparison.style.gridTemplateColumns = '1fr 1fr';
+    beforeEl.classList.remove('hidden');
+    afterEl.classList.remove('hidden');
+  } else if (mode === 'before') {
+    comparison.style.gridTemplateColumns = '1fr';
+    beforeEl.classList.remove('hidden');
+    afterEl.classList.add('hidden');
+  } else if (mode === 'after') {
+    comparison.style.gridTemplateColumns = '1fr';
+    beforeEl.classList.add('hidden');
+    afterEl.classList.remove('hidden');
+  }
+}
+</script>
+
+</body>
+</html>
